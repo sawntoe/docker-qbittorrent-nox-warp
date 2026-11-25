@@ -1,3 +1,5 @@
+# https://docs.docker.com/reference/compose-file
+
 services:
   qbittorrent-nox:
     image: qbittorrent-nox-warp:latest
@@ -5,26 +7,51 @@ services:
     cap_add:
       - NET_ADMIN
       #- SYS_PTRACE
+<<<<<<< HEAD
     device_cgroup_rules:
       - 'c 10:200 rwm'
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=0
       - net.ipv4.conf.all.src_valid_mark=1
+=======
+    # additional arguments to `qbittorrent-nox`
+    #command:
+      #- --help
+>>>>>>> upstream/main
     container_name: qbittorrent-nox
     environment:
+      # setting the *ID variables are incompatible with `read_only: true`
       #- PAGID=10000
       #- PGID=1000
       #- PUID=1000
+<<<<<<< HEAD
       - QBT_LEGAL_NOTICE=confirm
       - QBT_WEBUI_PORT=80
       - WARP_SLEEP=5
       #- TZ=UTC
       #- UMASK=022
     # image: qbittorrentofficial/qbittorrent-nox:${QBT_VERSION}
+=======
+      - QBT_LEGAL_NOTICE=${QBT_LEGAL_NOTICE}
+      - QBT_VERSION=${QBT_VERSION}
+      - QBT_TORRENTING_PORT=${QBT_TORRENTING_PORT}
+      - QBT_WEBUI_PORT=${QBT_WEBUI_PORT}
+      #- TZ=UTC
+      #- UMASK=022
+    # stub provided for customization; this rarely works out-of-the-box
+    #healthcheck:
+      #test: curl --fail --head --show-error --silent --output /dev/null http://127.0.0.1:${QBT_WEBUI_PORT} || exit 1
+      #interval: 1m
+      #timeout: 10s
+      #retries: 3
+      #start_period: 1m
+      #start_interval: 20s
+    image: qbittorrentofficial/qbittorrent-nox:${QBT_VERSION}
+>>>>>>> upstream/main
     ports:
       # for bittorrent traffic
-      - 6881:6881/tcp
-      - 6881:6881/udp
+      - ${QBT_TORRENTING_PORT}:${QBT_TORRENTING_PORT}/tcp
+      - ${QBT_TORRENTING_PORT}:${QBT_TORRENTING_PORT}/udp
       # for WebUI
       - 80:80/tcp
     # read_only: true
